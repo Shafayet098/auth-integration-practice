@@ -3,6 +3,7 @@ import Root from "../Components/Root";
 import Home from "../Components/Home";
 import Login from "../Components/Login";
 import Register from "../Components/Register";
+import Deshboard from "../Components/Deshboard";
 
 export const  router = createBrowserRouter([
     {
@@ -21,6 +22,11 @@ export const  router = createBrowserRouter([
                 path: 'register',
                 Component: Register, 
             },
+            {
+                path: 'deshboard',
+                element: <Deshboard></Deshboard>
+            },
+            
         ]
     }
 

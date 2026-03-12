@@ -1,14 +1,23 @@
-import React from 'react';
+import React, { use } from 'react';
 import { NavLink } from 'react-router';
+import { AuthContext } from './Context/AuthContext';
 
 const Nav = () => {
+    const {user,logOut} = use(AuthContext)
+    const handleLogOut =()=>{
+        logOut().then(()=>{
+            console.log("LogOut Successful")
+        }).catch(err=>{
+            console.log(err)
+        })
+    }
     const link = <>
-        <NavLink to={'/'}><li><a>Home</a></li></NavLink>
-        <NavLink to={'/login'}><li><a>Login</a></li></NavLink>
-        <NavLink to={'/register'}><li><a>Register</a></li></NavLink>
-        <NavLink to={'/deshboard'}><li><a>DeshBoard</a></li></NavLink>
-        <NavLink to={'/order'}><li><a>Order</a></li></NavLink>
-        <NavLink to={'/products'}><li><a>Products</a></li></NavLink>
+        <NavLink to={'/'}><li>Home</li></NavLink>
+        <NavLink to={'/login'}><li>Login</li></NavLink>
+        <NavLink to={'/register'}><li>Register</li></NavLink>
+        <NavLink to={'/deshboard'}><li>DeshBoard</li></NavLink>
+        <NavLink to={'/order'}><li>Order</li></NavLink>
+        <NavLink to={'/products'}><li>Products</li></NavLink>
     </>
     return (
         <div className="navbar bg-base-100 shadow-sm">
@@ -16,14 +25,19 @@ const Nav = () => {
                 <a className="btn btn-ghost text-xl">daisyUI</a>
             </div>
             <div className="navbar-center hidden lg:flex">
-                <ul className="menu menu-horizontal px-1">
+                <ul className="menu menu-horizontal px-1 flex gap-4">
                     {
                         link
                     }
                 </ul>
             </div>
             <div className="navbar-end">
-                <NavLink to={'/login'}><a className="btn">Login</a></NavLink>
+                {
+                    user?
+                    <NavLink onClick={handleLogOut} className="btn" to={'/login'}>LogOut</NavLink> :
+                    <NavLink  className="btn" to={'/login'}>LogIn</NavLink>
+                }
+                
             </div>
         </div>
     );
